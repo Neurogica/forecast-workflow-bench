@@ -23,7 +23,10 @@ The CI workflow builds and tests images without publishing them.
 ## What is fixed
 
 - Python 3.11 Debian Bookworm base, pinned by image digest in `Dockerfile`.
-- uv 0.11.8 and resolved Python packages from `uv.lock`, installed with `--locked`.
+- uv 0.14.0 pinned by image digest and Python packages installed from `uv.lock` with `--locked`.
+- The base image predates the CA update. The build refreshes Debian’s CA bundle
+  and pins system pip separately. These are outside the project environment
+  managed by uv. Record the resulting image ID because the Debian package can change.
 - The code and frozen protocol files copied from the build checkout.
 
 For an evaluation, record the code revision, lockfile hash, image ID, platform,
